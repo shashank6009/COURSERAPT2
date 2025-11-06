@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeVault</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 2rem; }
+    form { max-width: 420px; display: grid; gap: 0.5rem; }
+    input, button { padding: 0.5rem; font-size: 1rem; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; }
+  </style>
+  <script>
+    // Basic client-side constraints to complement server-side validation
+    function sanitizeClient(str) {
+      return str.replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '').replace(/[<>"'`;(){}|]/g, '');
+    }
+  </script>
+  </head>
+<body>
+  <h1>SafeVault</h1>
+
+  <div class="card">
+    <h2>Register</h2>
+    <form method="POST" action="/register">
+      <input type="text" name="username" placeholder="Username" required />
+      <input type="email" name="email" placeholder="Email" required />
+      <input type="password" name="password" placeholder="Password" required />
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Login</h2>
+    <form method="POST" action="/login">
+      <input type="text" name="username" placeholder="Username" required />
+      <input type="password" name="password" placeholder="Password" required />
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Submit Data</h2>
+    <form method="POST" action="/submit">
+      <input type="text" name="data" placeholder="Some input" required />
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Admin</h2>
+    <a href="/admin">Go to Admin</a>
+  </div>
+</body>
+</html>
+
+
